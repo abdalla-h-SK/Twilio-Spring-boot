@@ -17,7 +17,7 @@ public class SmsService {
     public String sendSms(String to, String message) {
         try {
             Message msg = Message.creator(
-                    new PhoneNumber(to),
+                    new PhoneNumber(to.trim().replaceAll("\\s", "")),
                     new PhoneNumber(twilioConfig.getPhoneNumber()),
                     message
             ).create();
